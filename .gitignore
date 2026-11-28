@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / Next.js
+node_modules/
+web/.next/
+web/out/
+web/dist/
+
+# Data, models & local storage
+data/
+storage/
+*.faiss
+*.db
+*.sqlite
+*.osm.pbf
+.env
+.env.local
+
+# Logs
+*.log
+
+# Build artifacts
+*.egg-info/
+*.tsbuildinfo

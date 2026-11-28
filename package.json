@@ -1,0 +1,18 @@
+{
+  "name": "geolocate-ai",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "db:up": "docker compose up -d postgis redis",
+    "db:down": "docker compose down",
+    "setup:backend": "cd backend && uv venv --python 3.10 .venv && uv pip install --python .venv/bin/python -e '.[dev]'",
+    "setup:web": "cd web && npm install",
+    "setup": "npm run setup:backend && npm run setup:web",
+    "bootstrap:teresina": "cd backend && .venv/bin/python scripts/bootstrap_teresina.py",
+    "dev:api": "cd backend && .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8012 --reload",
+    "dev:worker": "cd backend && .venv/bin/celery -A app.workers.celery_app worker --loglevel=info --concurrency=1",
+    "dev:web": "cd web && PORT=3012 npm run dev -- -p 3012 -H 127.0.0.1",
+    "test:backend": "cd backend && .venv/bin/pytest -q",
+    "build:web": "cd web && npm run build"
+  }
+}
